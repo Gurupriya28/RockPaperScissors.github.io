@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RPS — Tournament Mode</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap" role="main" aria-labelledby="title">
+    <h1 id="title" class="title">Rock • Paper • Scissors — Tournament</h1>
+
+    <section class="game-card" aria-live="polite">
+      <!-- Top scoreboard -->
+      <div class="scoreboard" role="region" aria-label="Scoreboard">
+        <div class="score player">
+          <div class="label">Player</div>
+          <div class="value" id="player-score">0</div>
+        </div>
+        <div class="round-info">
+          <div class="label">Round</div>
+          <div class="value" id="round-number">1 / 5</div>
+          <div class="sub">First to 3 wins</div>
+        </div>
+        <div class="score computer">
+          <div class="label">Computer</div>
+          <div class="value" id="computer-score">0</div>
+        </div>
+      </div>
+
+      <!-- selection area -->
+      <div class="controls" id="controls" role="toolbar" aria-label="Choose your weapon">
+        <button class="btn-weapon" data-choice="rock" aria-label="Choose Rock">
+          <img src="https://img.icons8.com/emoji/96/rock-emoji.png" alt="Rock icon" />
+          <span>Rock</span>
+        </button>
+        <button class="btn-weapon" data-choice="paper" aria-label="Choose Paper">
+          <img src="https://img.icons8.com/emoji/96/page-facing-up.png" alt="Paper icon" />
+          <span>Paper</span>
+        </button>
+        <button class="btn-weapon" data-choice="scissors" aria-label="Choose Scissors">
+          <img src="https://img.icons8.com/emoji/96/scissors-emoji.png" alt="Scissors icon" />
+          <span>Scissors</span>
+        </button>
+      </div>
+
+      <!-- result preview -->
+      <div class="preview" id="preview" aria-hidden="true">
+        <div class="preview-player">
+          <div class="title-small">You</div>
+          <img id="player-img" src="" alt="" />
+        </div>
+        <div class="preview-vs">VS</div>
+        <div class="preview-computer">
+          <div class="title-small">Computer</div>
+          <img id="computer-img" src="" alt="" />
+        </div>
+      </div>
+
+      <!-- result message -->
+      <div class="result-row" id="result-row" aria-atomic="true"></div>
+
+      <!-- rounds history -->
+      <div class="history" aria-label="Match history">
+        <h4>Round History</h4>
+        <ul id="history-list" class="history-list" aria-live="polite"></ul>
+      </div>
+
+      <!-- controls bottom -->
+      <div class="bottom-controls">
+        <button id="restart-btn" class="btn-secondary">Restart Match</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Match over overlay -->
+  <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="overlay-card">
+      <h2 id="overlay-title">Match Over</h2>
+      <p id="overlay-msg"></p>
+      <button id="overlay-restart" class="btn-primary">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
